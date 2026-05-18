@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+<title>ضمير | Dameer Aura - النزاهة المؤسسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+:root {
+--gold-subtle: #d9b48b;
+--gold-light: #ecd6b0;
+--gold-deep: #b88a5a;
+--card-bg: rgba(18, 22, 35, 0.75);
+--text-soft: #eeeeee;
+--text-muted: #b9b9c5;
+--transition-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+body {
+font-family: 'Tajawal', sans-serif;
+background: radial-gradient(circle at 20% 30%, #13182a, #05080f);
+color: var(--text-soft);
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* خلفية blur ثابتة */
+.bg-blur {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+z-index: -2;
+background: radial-gradient(circle at 30% 40%, #1a1f32, #060912);
+}
+.bg-blur::before {
+content: '';
+position: absolute;
+width: 100%;
+height: 100%;
+backdrop-filter: blur(10px);
+background: rgba(0, 0, 0, 0.2);
+}
+
+/* شريط التنقل */
+.navbar {
+position: fixed;
+top: 0;
+right: 0;
+left: 0;
+height: 70px;
+z-index: 100;
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 1.8rem;
+background: rgba(10, 14, 23, 0.85);
+backdrop-filter: blur(20px);
+border-bottom: 1px solid rgba(217, 180, 139, 0.3);
+}
+.logo {
+font-size: 1.5rem;
+font-weight: 900;
+background: linear-gradient(125deg, #ffffff, var(--gold-light));
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+text-decoration: none;
+}
+.insta-btn {
+background: linear-gradient(105deg, var(--gold-subtle), #e9c793);
+color: #0c0f19;
+font-weight: 800;
+padding: 0.4rem 1.2rem;
+border-radius: 50px;
+font-size: 0.8rem;
+text-decoration: none;
+transition: 0.2s;
+}
+.insta-btn:hover {
+transform: translateY(-2px);
+}
+
+/* الحاوية الرئيسية */
+.journey-container {
+max-width: 1000px;
+margin: 0 auto;
+padding: 100px 1.5rem 5rem;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+
+/* البطاقة الرئيسية */
+.card {
+background: var(--card-bg);
+backdrop-filter: blur(18px);
+border: 1px solid rgba(217, 180, 139, 0.35);
+border-radius: 48px;
+padding: 2rem;
+transition: all 0.4s var(--transition-smooth);
+box-shadow: 0 25px 45px -15px rgba(0, 0, 0, 0.4);
+}
+
+/* أنماط عامة */
+.section-tag {
+color: var(--gold-subtle);
+font-size: 0.7rem;
+letter-spacing: 0.1rem;
+text-transform: uppercase;
+margin-bottom: 0.3rem;
+}
+.section-title {
+font-size: clamp(1.5rem, 5vw, 2.2rem);
+font-weight: 800;
+margin-bottom: 0.5rem;
+background: linear-gradient(135deg, #fff, var(--gold-light));
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+}
+.cards-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 1.2rem;
+margin-top: 1rem;
+}
+.service-card {
+background: rgba(0, 0, 0, 0.4);
+backdrop-filter: blur(4px);
+border: 1px solid rgba(217, 180, 139, 0.2);
+border-radius: 28px;
+padding: 1rem;
+transition: 0.2s;
+}
+.service-card:hover {
+border-color: var(--gold-subtle);
+transform: translateY(-3px);
+}
+.icon-xl {
+font-size: 1.8rem;
+margin-bottom: 0.4rem;
+}
+.stat-number {
+font-size: 1.8rem;
+font-weight: 900;
+color: var(--gold-light);
+}
+
+/* الاستبيان */
+.survey-premium {
+background: linear-gradient(145deg, rgba(25, 30, 48, 0.9), rgba(12, 15, 28, 0.95));
+border-radius: 40px;
+padding: 1.5rem;
+margin-top: 0.5rem;
+border: 1px solid var(--gold-subtle);
+}
+.survey-header {
+display: flex;
+align-items: center;
+gap: 0.8rem;
+margin-bottom: 1rem;
+flex-wrap: wrap;
+}
+.survey-icon {
+font-size: 2.2rem;
+}
+.survey-title {
+font-size: 1.3rem;
+font-weight: 800;
+color: var(--gold-light);
+}
+.questions-list {
+list-style: none;
+margin: 1rem 0;
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+gap: 0.5rem;
+}
+.questions-list li {
+font-size: 0.8rem;
+color: var(--text-muted);
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+.survey-btn {
+background: linear-gradient(105deg, #d9b48b, #e9c793);
+padding: 0.7rem 1.5rem;
+border-radius: 60px;
+font-weight: 800;
+color: #0c0f19;
+text-decoration: none;
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+transition: 0.2s;
+}
+.survey-btn:hover {
+transform: scale(1.02);
+}
+
+/* أزرار التنقل */
+.navigation-buttons {
+display: flex;
+justify-content: center;
+gap: 1.2rem;
+margin-top: 2rem;
+flex-wrap: wrap;
+}
+.nav-btn {
+background: rgba(217, 180, 139, 0.15);
+backdrop-filter: blur(10px);
+border: 1px solid rgba(217, 180, 139, 0.5);
+padding: 0.7rem 2rem;
+border-radius: 50px;
+font-weight: 800;
+font-size: 1rem;
+color: var(--gold-light);
+cursor: pointer;
+transition: all 0.25s ease;
+font-family: 'Tajawal', sans-serif;
+display: inline-flex;
+align-items: center;
+gap: 0.6rem;
+}
+.nav-btn-primary {
+background: linear-gradient(105deg, var(--gold-subtle), #e9c793);
+color: #0c0f19;
+border: none;
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+.nav-btn-primary:hover {
+transform: translateY(-3px);
+filter: brightness(1.05);
+}
+.nav-btn:not(.nav-btn-primary):hover {
+background: rgba(217, 180, 139, 0.3);
+border-color: var(--gold-light);
+}
+.progress-indicator {
+text-align: center;
+margin-top: 1rem;
+font-size: 0.8rem;
+color: var(--text-muted);
+letter-spacing: 0.1rem;
+}
+.progress-dots {
+display: flex;
+justify-content: center;
+gap: 0.6rem;
+margin-top: 0.5rem;
+}
+.dot {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: rgba(217, 180, 139, 0.3);
+transition: 0.2s;
+}
+.dot.active {
+background: var(--gold-light);
+width: 24px;
+border-radius: 10px;
+}
+
+/* ===== حركات الانتقال ===== */
+.content-container {
+transition: opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+transform 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+will-change: opacity, transform;
+}
+.content-exit {
+animation: slideDownFade 0.4s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+}
+.content-enter {
+animation: slideUpFade 0.55s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+}
+@keyframes slideUpFade {
+0% {
+opacity: 0;
+transform: translateY(25px);
+filter: blur(3px);
+}
+100% {
+opacity: 1;
+transform: translateY(0);
+filter: blur(0);
+}
+}
+@keyframes slideDownFade {
+0% {
+opacity: 1;
+transform: translateY(0);
+filter: blur(0);
+}
+100% {
+opacity: 0;
+transform: translateY(-20px);
+filter: blur(2px);
+}
+}
+.btn-pulse {
+animation: btnPulse 0.25s ease-out;
+}
+@keyframes btnPulse {
+0% { transform: scale(1); }
+50% { transform: scale(0.92); }
+100% { transform: scale(1); }
+}
+.shake-effect {
+animation: shake 0.3s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+@keyframes shake {
+0%, 100% { transform: translateX(0); }
+25% { transform: translateX(-5px); }
+75% { transform: translateX(5px); }
+}
+
+@media (max-width: 700px) {
+.journey-container { padding: 90px 1rem 4rem; }
+.card { padding: 1.2rem; }
+.cards-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="bg-blur"></div>
+
+<nav class="navbar">
+<a href="#" class="logo">ضمير <span>Aura</span></a>
+<a href="https://www.instagram.com/dameer.aura?igsh=dnZ0dzJpOXkzMjVu&utm_source=qr" target="_blank" class="insta-btn">✨ حملة الضمير ✨</a>
+</nav>
+
+<div class="journey-container">
+<div class="card">
+<div id="dynamicContent" class="content-container"></div>
+</div>
+<div class="navigation-buttons">
+<button class="nav-btn" id="prevBtn">◀ رجوع</button>
+<button class="nav-btn nav-btn-primary" id="nextBtn">تقديم ▶</button>
+</div>
+<div class="progress-indicator" id="progressText"></div>
+<div class="progress-dots" id="progressDots"></div>
+</div>
+
+<script>
+// ========== بيانات الأقسام ==========
+const sections = [
+{ // 0: الترحيب
+tag: "مبادرة الضمير المؤسسي",
+title: "جوهر المسؤولية <span style='color:#ecd6b0;'>بلا شعارات</span>",
+desc: "نحو ثقافة نزاهة معاشة، حيث القياس الحقيقي هو الأثر الإنساني.",
+stats: [
+{ num: "+٤٠", label: "شريك قيادي" },
+{ num: "٩٢٪", label: "شفافية معززة" },
+{ num: "+٢٥٠", label: "قائد ملهم" },
+{ num: "٨", label: "قطاعات استراتيجية" }
+],
+type: "hero"
+},
+{ // 1: الحوكمة
+tag: "أساس الجودة المؤسسية",
+title: "حوكمة <span style='color:#ecd6b0;'>متجددة</span>",
+desc: "إطار أخلاقي شفاف، لا مجرد وثائق.",
+services: [
+{ icon: "⚖️", name: "البوصلة الأخلاقية", desc: "تحليل الفجوات القيمية وإعادة بناء الثقة." },
+{ icon: "🏛️", name: "سياسات نزاهة", desc: "تطبيق الحوكمة كسلوك يومي داخل المؤسسات." },
+{ icon: "📊", name: "مراجعة مستقلة", desc: "مراجعة عميقة للأنظمة لضمان العدالة." }
+],
+type: "services"
+},
+{ // 2: القيادة + الاستبيان
+tag: "القيادة الأصيلة",
+title: "ضمير <span style='color:#ecd6b0;'>مؤنب</span>",
+desc: "القيادة تبدأ من الصوت الداخلي.",
+survey: {
+title: "استبيان الضمير المؤنب",
+subtitle: "الضمير... هو صدى الداخل",
+questions: [
+"ما فئتك المستهدفة؟",
+"شو يعني ضمير بالنسبة الك؟",
+"ما أهمية وجود موقع إلكتروني يناقش قضايا الضمير؟",
+"ما الشعور الذي تتوقع أن يوصله لك الموقع؟",
+"هل تعتقد أن الضمير يؤثر على قرارات الإنسان اليومية؟",
+"تقييم الاستبيان"
+],
+link: "https://forms.gle/WKZerHouaGSK8pEi7"
+},
+type: "leadership"
+},
+{ // 3: المسؤولية
+tag: "ما بعد المسؤولية التقليدية",
+title: "مجتمع <span style='color:#ecd6b0;'>يستحق الأثر</span>",
+desc: "استدامة القيم والأثر الحقيقي.",
+services: [
+{ icon: "🤲", name: "شراكات مجتمعية", desc: "تمكين المبادرات التي تعكس جوهر النزاهة." },
+{ icon: "🌱", name: "استدامة القيم", desc: "أنظمة حوكمة تستمر عبر القيادات المتغيرة." },
+{ icon: "📈", name: "قياس الأثر الأخلاقي", desc: "مؤشرات ثقة ونزاهة قابلة للتقييم." }
+],
+type: "services"
+},
+{ // 4: الفئات
+tag: "لمن نصنع الفرق",
+title: "الفئات <span style='color:#ecd6b0;'>التي نخدمها</span>",
+desc: "شركاؤنا في بناء ثقافة الضمير المؤسسي.",
+categories: [
+{ icon: "🏢", title: "القطاع الحكومي", items: ["وزارات وهيئات", "جهات تنظيمية", "تعليم حكومي"] },
+{ icon: "💼", title: "الشركات الكبرى", items: ["شركات متعددة الجنسيات", "مؤسسات مالية", "تطوير عقاري"] },
+{ icon: "🚀", title: "المنشآت الناشئة", items: ["شركات ناشئة", "نمو سريع", "تقنية متقدمة"] }
+],
+type: "categories"
+},
+{ // 5: الختام
+tag: "حملة الضمير الحي",
+title: "أنت <span style='color:#ecd6b0;'>الفرق</span>",
+desc: "انضم إلى رحلة إعادة تعريف النزاهة المؤسسية. معاً نصنع أثراً لا يمحى.",
+cta: "https://www.instagram.com/dameer.aura?igsh=dnZ0dzJpOXkzMjVu&utm_source=qr",
+type: "campaign"
+}
+];
+
+// ========== متغيرات التحكم ==========
+let currentIndex = 0;
+let isTransitioning = false;
+const dynamicContent = document.getElementById('dynamicContent');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const progressText = document.getElementById('progressText');
+const progressDots = document.getElementById('progressDots');
+
+// ========== دوال العرض ==========
+function buildHTML(sec) {
+if (sec.type === 'hero') {
+return `
+<div style="text-align:center;">
+<div class="section-tag">${sec.tag}</div>
+<div class="section-title">${sec.title}</div>
+<p style="margin:1rem 0;color:var(--text-muted);">${sec.desc}</p>
+<div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));">
+${sec.stats.map(stat => `<div class="service-card"><div class="stat-number">${stat.num}</div><div>${stat.label}</div></div>`).join('')}
+</div>
+</div>
+`;
+}
+else if (sec.type === 'services') {
+return `
+<div>
+<div class="section-tag">${sec.tag}</div>
+<div class="section-title">${sec.title}</div>
+<p style="margin-bottom:1rem;color:var(--text-muted);">${sec.desc}</p>
+<div class="cards-grid">
+${sec.services.map(s => `
+<div class="service-card">
+<div class="icon-xl">${s.icon}</div>
+<h3 style="font-size:1rem;">${s.name}</h3>
+<p style="font-size:0.7rem;color:var(--text-muted);">${s.desc}</p>
+</div>
+`).join('')}
+</div>
+</div>
+`;
+}
+else if (sec.type === 'leadership') {
+return `
+<div>
+<div class="section-tag">${sec.tag}</div>
+<div class="section-title">${sec.title}</div>
+<p style="margin-bottom:1rem;color:var(--text-muted);">${sec.desc}</p>
+<div class="survey-premium">
+<div class="survey-header">
+<span class="survey-icon">📋🌙</span>
+<div>
+<div class="survey-title">${sec.survey.title}</div>
+<div style="font-size:0.75rem;color:var(--gold-light);">${sec.survey.subtitle}</div>
+</div>
+</div>
+<ul class="questions-list">
+${sec.survey.questions.map(q => `<li>✦ ${q}</li>`).join('')}
+</ul>
+<div style="text-align:center; margin-top:1rem;">
+<a href="${sec.survey.link}" target="_blank" class="survey-btn">🎯 شارك بضميرك الآن ←</a>
+</div>
+<p style="font-size:0.65rem;color:var(--text-muted);margin-top:0.8rem;">✨ صوتك يضاف إلى خارطة أثر الضمير المؤسسي</p>
+</div>
+</div>
+`;
+}
+else if (sec.type === 'categories') {
+return `
+<div>
+<div class="section-tag">${sec.tag}</div>
+<div class="section-title">${sec.title}</div>
+<p style="margin-bottom:1rem;color:var(--text-muted);">${sec.desc}</p>
+<div class="cards-grid">
+${sec.categories.map(cat => `
+<div class="service-card">
+<div class="icon-xl">${cat.icon}</div>
+<h3 style="font-size:1rem;">${cat.title}</h3>
+<ul style="list-style:none; margin-top:0.5rem;">
+${cat.items.map(item => `<li style="font-size:0.7rem;">✔ ${item}</li>`).join('')}
+</ul>
+</div>
+`).join('')}
+</div>
+</div>
+`;
+}
+else if (sec.type === 'campaign') {
+return `
+<div style="text-align:center;">
+<div class="section-tag">${sec.tag}</div>
+<div class="section-title">${sec.title}</div>
+<p style="margin:1rem 0;color:var(--text-muted);">${sec.desc}</p>
+<a href="${sec.cta}" target="_blank" class="survey-btn" style="font-size:1rem; padding:0.8rem 2rem;">🌐 انضم إلى حملة الضمير</a>
+</div>
+`;
+}
+return '<div></div>';
+}
+
+function updateProgressUI() {
+progressText.innerText = `الجزء ${currentIndex+1} من ${sections.length}`;
+progressDots.innerHTML = '';
+sections.forEach((_, idx) => {
+const dot = document.createElement('div');
+dot.classList.add('dot');
+if (idx === currentIndex) dot.classList.add('active');
+progressDots.appendChild(dot);
+});
+// حالة الأزرار
+prevBtn.disabled = (currentIndex === 0);
+nextBtn.disabled = (currentIndex === sections.length - 1);
+prevBtn.style.opacity = (currentIndex === 0) ? '0.5' : '1';
+nextBtn.style.opacity = (currentIndex === sections.length - 1) ? '0.5' : '1';
+}
+
+// ========== حركة الانتقال الرئيسية ==========
+function transitionToSection(newIndex, direction = 'next') {
+if (isTransitioning) return false;
+if (newIndex === currentIndex) return false;
+
+isTransitioning = true;
+// 1. تأثير الخروج
+dynamicContent.classList.remove('content-enter');
+dynamicContent.classList.add('content-exit');
+
+setTimeout(() => {
+// 2. تغيير المحتوى
+currentIndex = newIndex;
+dynamicContent.innerHTML = buildHTML(sections[currentIndex]);
+updateProgressUI();
+
+// 3. تأثير الدخول
+dynamicContent.classList.remove('content-exit');
+dynamicContent.classList.add('content-enter');
+
+setTimeout(() => {
+dynamicContent.classList.remove('content-enter');
+isTransitioning = false;
+}, 550);
+}, 400);
+
+return true;
+}
+
+// تأثيرات الأزرار
+function addButtonEffect(button) {
+button.classList.add('btn-pulse');
+setTimeout(() => button.classList.remove('btn-pulse'), 250);
+}
+
+function shakeElement(element) {
+element.classList.add('shake-effect');
+setTimeout(() => element.classList.remove('shake-effect'), 300);
+}
+
+// دوال التنقل
+function nextSection() {
+if (isTransitioning) return;
+if (currentIndex < sections.length - 1) {
+addButtonEffect(nextBtn);
+transitionToSection(currentIndex + 1, 'next');
+} else {
+shakeElement(nextBtn);
+}
+}
+
+function prevSection() {
+if (isTransitioning) return;
+if (currentIndex > 0) {
+addButtonEffect(prevBtn);
+transitionToSection(currentIndex - 1, 'prev');
+} else {
+shakeElement(prevBtn);
+}
+}
+
+// ربط الأزرار
+prevBtn.addEventListener('click', prevSection);
+nextBtn.addEventListener('click', nextSection);
+// دعم لوحة المفاتيح
+window.addEventListener('keydown', (e) => {
+if (e.key === 'ArrowRight') {
+e.preventDefault();
+nextSection();
+} else if (e.key === 'ArrowLeft') {
+e.preventDefault();
+prevSection();
+}
+});
+// بدء التشغيل
+dynamicContent.innerHTML = buildHTML(sections[0]);
+updateProgressUI();
+</script>
+</body>
+</html>
